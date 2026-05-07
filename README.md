@@ -8,7 +8,7 @@ Pipeline Big Data complet sur le dataset de benchmarking énergétique de la vil
 
 | Propriété | Valeur |
 |-----------|--------|
-| Source | Chicago Data Portal |
+| Source | [Chicago Data Portal](https://data.cityofchicago.org/Environment-Sustainable-Development/Chicago-Energy-Benchmarking/xq83-jr8c/about_data) |
 | Fichier | `data/Chicago_Energy_Benchmarking_20260507.csv` |
 | Lignes | 28 329 enregistrements |
 | Colonnes | 30 |
