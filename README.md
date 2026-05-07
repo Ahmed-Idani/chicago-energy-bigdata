@@ -6,6 +6,11 @@ Pipeline Big Data complet sur le dataset de benchmarking énergétique de la vil
 
 ## Dataset
 
+> **Télécharger le dataset :**
+> [Chicago Energy Benchmarking — Chicago Data Portal](https://data.cityofchicago.org/Environment-Sustainable-Development/Chicago-Energy-Benchmarking/xq83-jr8c/about_data)
+>
+> Cliquer sur **Export → CSV** et placer le fichier dans `data/`.
+
 | Propriété | Valeur |
 |-----------|--------|
 | Source | [Chicago Data Portal](https://data.cityofchicago.org/Environment-Sustainable-Development/Chicago-Energy-Benchmarking/xq83-jr8c/about_data) |
