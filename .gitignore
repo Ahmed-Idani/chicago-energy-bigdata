@@ -1,5 +1,6 @@
 # Dataset — download from Chicago Data Portal (too large for git)
-data/
+data/*
+!data/.gitkeep
 
 # Java build output
 *.class
