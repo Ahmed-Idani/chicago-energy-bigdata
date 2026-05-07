@@ -1,0 +1,30 @@
+# ──────────────────────────────────────────────────────────────────
+# Python dependencies — Chicago Energy Benchmarking Big Data TP
+#
+# Installation locale (hors cluster) :
+#     pip install -r requirements.txt
+#
+# Installation dans le conteneur hadoop-master :
+#     docker exec hadoop-master pip install -r /root/requirements.txt
+# ──────────────────────────────────────────────────────────────────
+
+# ── Spark ──────────────────────────────────────────────────────────
+# PySpark doit correspondre EXACTEMENT à la version Spark du cluster
+# Le cluster utilise Spark 3.5.0 (image liliasfaxi/hadoop-cluster)
+pyspark==3.5.0
+
+# ── HBase ──────────────────────────────────────────────────────────
+# Interface Python → HBase via le serveur Thrift
+happybase==1.2.0
+
+# ── Visualisation ──────────────────────────────────────────────────
+matplotlib==3.8.4
+seaborn==0.13.2
+
+# ── Manipulation de données ────────────────────────────────────────
+pandas==2.2.2
+numpy==1.26.4
+
+# ── Utilitaires ────────────────────────────────────────────────────
+# Barre de progression (optionnel, utilisé dans load_data.py)
+tqdm==4.66.4

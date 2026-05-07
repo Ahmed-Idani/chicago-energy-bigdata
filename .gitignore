@@ -1,0 +1,37 @@
+# Dataset — download from Chicago Data Portal (too large for git)
+data/
+
+# Java build output
+*.class
+*.jar
+mapreduce/job*/target/
+mapreduce/build/
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+.venv/
+env/
+
+# Generated outputs
+visualization/output/
+*.png
+*.html
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Claude Code
+CLAUDE.md
+.claude/

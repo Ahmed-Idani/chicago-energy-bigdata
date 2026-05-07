@@ -1,0 +1,50 @@
+# ──────────────────────────────────────────────────────────────────
+# Environnement Conda — Chicago Energy Benchmarking Big Data TP
+#
+# Création de l'environnement :
+#     conda env create -f environment.yml
+#
+# Activation :
+#     conda activate bigdata-chicago
+#
+# Mise à jour si environment.yml change :
+#     conda env update -f environment.yml --prune
+#
+# Suppression :
+#     conda env remove -n bigdata-chicago
+# ──────────────────────────────────────────────────────────────────
+
+name: bigdata-chicago
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # ── Python ───────────────────────────────────────────────────────
+  - python=3.10
+
+  # ── Java (nécessaire pour PySpark) ───────────────────────────────
+  - openjdk=8
+
+  # ── Spark / PySpark ──────────────────────────────────────────────
+  # Doit correspondre à la version du cluster (Spark 3.5.0)
+  - pyspark=3.5.0
+
+  # ── Manipulation de données ──────────────────────────────────────
+  - pandas=2.2.2
+  - numpy=1.26.4
+
+  # ── Visualisation ────────────────────────────────────────────────
+  - matplotlib=3.8.4
+  - seaborn=0.13.2
+
+  # ── Outils supplémentaires ───────────────────────────────────────
+  - jupyter                  # pour explorer les données en notebook
+  - ipykernel
+  - tqdm                     # barre de progression
+
+  # ── Dépendances pip non disponibles sur conda-forge ──────────────
+  - pip
+  - pip:
+    - happybase==1.2.0       # interface Python → HBase (Thrift)
