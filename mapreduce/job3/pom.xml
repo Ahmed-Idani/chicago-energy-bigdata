@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>bigdata.chicago</groupId>
+        <artifactId>chicago-energy-mapreduce</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>energy-job3-topn-ghg</artifactId>
+    <packaging>jar</packaging>
+    <name>Job 3 — Top 10 bâtiments les plus polluants (GHG)</name>
+
+    <!--
+        Objectif : trouver les 10 bâtiments avec les émissions
+                   GHG (CO2 équivalent) les plus élevées
+        Pattern  : Top-N avec TreeMap local dans le Mapper
+                   + 1 seul Reducer global
+        Sortie   : "Rang  1 | 185162 tCO2e | Digital Lakeside | ..."
+    -->
+
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.hadoop</groupId>
+            <artifactId>hadoop-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.hadoop</groupId>
+            <artifactId>hadoop-mapreduce-client-core</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>energy-job3</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>TopNDriver</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

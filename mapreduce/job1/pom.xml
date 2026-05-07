@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ── Rattachement au parent ─────────────────────────────────────── -->
+    <parent>
+        <groupId>bigdata.chicago</groupId>
+        <artifactId>chicago-energy-mapreduce</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <!-- ── Identité de ce module ──────────────────────────────────────── -->
+    <artifactId>energy-job1-count-by-type</artifactId>
+    <packaging>jar</packaging>
+    <name>Job 1 — Comptage bâtiments par type et par année</name>
+
+    <!--
+        Objectif : compter le nombre de bâtiments soumis
+                   par (Primary Property Type, Data Year)
+        Pattern  : Compteur avec Combiner
+        Sortie   : "2022_Office    389"
+    -->
+
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.hadoop</groupId>
+            <artifactId>hadoop-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.hadoop</groupId>
+            <artifactId>hadoop-mapreduce-client-core</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>energy-job1</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <!-- Classe principale à lancer avec hadoop jar -->
+                            <mainClass>EnergyDriver</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
