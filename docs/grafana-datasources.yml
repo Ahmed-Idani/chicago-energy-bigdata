@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB Metrics
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    database: energy_metrics
+    isDefault: true
+    editable: true
+
+  - name: HTTP Metrics API
+    type: datasource
+    access: proxy
+    url: http://hadoop-master:5000
+    isDefault: false
+    editable: true

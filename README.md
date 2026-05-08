@@ -112,6 +112,16 @@ Stack        : Hadoop 3.3.6 · Spark 3.5.0 · HBase 2.5.8 · Java 8 · Python 3
 
 ## Démarrage Rapide
 
+### 0. Setup Complet (Recommandé)
+
+```bash
+# Initialize all services (Hadoop + Grafana + InfluxDB)
+bash scripts/setup_environment.sh
+
+# Run full pipeline (cleaning on Hadoop + streaming + grafana)
+bash scripts/run_full_pipeline.sh
+```
+
 ### 1. Démarrer le cluster et charger le CSV
 
 ```bash
@@ -275,6 +285,73 @@ chicago-energy-bigdata/
 
 ---
 
+## ✨ Nouveautés : Spark Streaming + Grafana
+
+### Nettoyage sur Hadoop (au lieu de script local)
+
+**Nouveau fichier:** `spark/clean_data_hadoop.py`
+
+Exécute le nettoyage de données directement sur le cluster Hadoop :
+- Filtre les enregistrements valides
+- Supprime les virgules des nombres
+- Normalise les chaînes de caractères
+- Sortie en format Parquet (optimisé)
+
+```bash
+spark-submit --master yarn spark/clean_data_hadoop.py
+```
+
+### Streaming en Temps Réel + Dashboards Grafana
+
+**Nouveau fichier:** `spark/streaming_grafana.py`
+
+Calcule les métriques en temps réel et expose des API HTTP pour Grafana :
+- Statistiques par type de propriété (EUI, Energy Star, consommation électrique/gaz)
+- Statistiques par quartier (Community Area)
+- Dépôt des métriques en InfluxDB
+- API HTTP pour les requêtes Grafana
+
+**Endpoints disponibles :**
+- `http://localhost:5000/metrics` — Toutes les métriques
+- `http://localhost:5000/metrics/by-property-type` — Par type de bâtiment
+- `http://localhost:5000/metrics/by-community` — Par quartier
+
+**Lancer le streaming :**
+```bash
+bash scripts/start_streaming.sh
+```
+
+### Dashboard Grafana
+
+- **URL :** http://localhost:3000
+- **Login :** admin / admin
+- **Datasources pré-configurées :** InfluxDB + HTTP Metrics API
+- **Dashboard :** Chicago Energy Benchmarking — Real-time Analytics
+
+**Panneaux inclus :**
+- Site EUI moyen par type de propriété (Gauge)
+- Évolution des scores Energy Star (Time Series)
+- Distribution des bâtiments par quartier (Pie Chart)
+- Émissions GHG moyennes (Gauge)
+
+### Architecture Mise à Jour
+
+```
+Raw CSV → HDFS
+    ↓
+Spark Cleaning (Hadoop) ← NEW
+    ↓ (Parquet)
+Spark Analysis + Spark Streaming ← NEW
+    ↓
+HBase + InfluxDB
+    ↓
+Grafana Dashboard ← NEW
+```
+
+**Pour plus de détails**, voir : `docs/07_SPARK_STREAMING_GRAFANA.md`
+
+---
+
 ## Interfaces Web (cluster démarré)
 
 | Service | URL |
@@ -283,6 +360,9 @@ chicago-energy-bigdata/
 | YARN ResourceManager | http://localhost:8088 |
 | HBase Master | http://localhost:16010 |
 | Spark Application | http://localhost:4040 *(pendant un job)* |
+| **Grafana Dashboard** | **http://localhost:3000** *(nouveau)* |
+| **InfluxDB** | **http://localhost:8086** *(nouveau)* |
+| **Spark Streaming Metrics** | **http://localhost:5000/metrics** *(nouveau)* |
 
 ---
 
